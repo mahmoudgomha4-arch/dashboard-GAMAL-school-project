@@ -1,0 +1,260 @@
+/* grades.css - تصميم مختلف لصفحة الدرجات */
+@import url("style.css");
+
+/* ── هيدر الإضافة (مختلف عن البانيل العادي) ── */
+.grades-hero {
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.12), rgba(124, 58, 237, 0.15));
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px 32px;
+  margin-bottom: 28px;
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  backdrop-filter: blur(12px);
+}
+
+.grades-hero .hero-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.grades-hero .hero-sub {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.hero-field {
+  flex: 1;
+  min-width: 160px;
+}
+.hero-field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+.hero-field input {
+  width: 100%;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s;
+}
+.hero-field input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.15);
+}
+.hero-btn {
+  padding: 12px 34px;
+  background: linear-gradient(135deg, var(--accent), #0099aa);
+  border: none;
+  border-radius: 12px;
+  color: #000;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.25s;
+  box-shadow: 0 4px 20px rgba(0, 229, 255, 0.25);
+  white-space: nowrap;
+  height: 48px;
+  align-self: flex-end;
+}
+.hero-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0, 229, 255, 0.4);
+}
+
+/* ── إحصائيات دائرية (كروت جديدة) ── */
+.grade-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.g-stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: 0.2s;
+}
+.g-stat:hover {
+  border-color: rgba(0, 229, 255, 0.3);
+}
+.g-stat-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.g-stat-icon.cyan { background: rgba(0, 229, 255, 0.12); color: var(--accent); }
+.g-stat-icon.purple { background: rgba(124, 58, 237, 0.12); color: #a78bfa; }
+.g-stat-icon.green { background: rgba(16, 185, 129, 0.12); color: var(--green); }
+.g-stat-icon.rose { background: rgba(244, 63, 94, 0.12); color: var(--rose); }
+
+.g-stat-info { flex: 1; }
+.g-stat-info .num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.g-stat-info .lbl {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--muted);
+}
+
+/* ── قائمة الدرجات (بدل الجدول) ── */
+.grade-list-container {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.grade-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+}
+.grade-list-header .count {
+  font-size: 13px;
+  color: var(--muted);
+}
+.grade-list-header .count strong {
+  color: var(--text);
+}
+.grade-list {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 12px;
+}
+
+/* ── صف الطالب في القائمة ── */
+.grade-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: transparent;
+  transition: 0.2s;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+.grade-row:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+body.light .grade-row:hover {
+  background: rgba(0, 0, 0, 0.02);
+}
+.grade-row:last-child {
+  border-bottom: none;
+}
+
+.grade-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+.grade-name {
+  font-weight: 500;
+  min-width: 100px;
+  flex: 0 1 180px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.grade-bar-wrap {
+  flex: 2;
+  min-width: 120px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.grade-track {
+  flex: 1;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 99px;
+  overflow: hidden;
+  position: relative;
+}
+.grade-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  min-width: 4px;
+}
+.grade-percent {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 500;
+  min-width: 36px;
+  text-align: right;
+}
+.grade-letter-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+.grade-del-btn {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 17px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: 0.2s;
+  opacity: 0.4;
+}
+.grade-del-btn:hover {
+  background: rgba(244, 63, 94, 0.1);
+  color: var(--rose);
+  opacity: 1;
+}
+
+/* استجابة للشاشات الصغيرة */
+@media (max-width: 768px) {
+  .grades-hero { flex-direction: column; align-items: stretch; }
+  .hero-btn { align-self: stretch; }
+  .grade-stats { grid-template-columns: repeat(2, 1fr); }
+  .grade-row { flex-wrap: wrap; gap: 8px; }
+  .grade-name { flex: 1 1 100%; }
+  .grade-bar-wrap { flex: 1 1 100%; }
+}

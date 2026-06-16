@@ -1,0 +1,311 @@
+/* reports.css - تصميم متقدم لتقارير الأداء */
+@import url("style.css");
+
+/* ── كروت التقرير العلوية ── */
+.report-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.r-stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px 20px;
+  text-align: center;
+  transition: 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+.r-stat:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+.r-stat .r-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.r-stat .r-lbl {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.r-stat .r-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.r-stat .r-icon {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  font-size: 24px;
+  opacity: .08;
+}
+.r-stat.cyan .r-val { color: var(--accent); }
+.r-stat.green .r-val { color: var(--green); }
+.r-stat.rose .r-val { color: var(--rose); }
+.r-stat.violet .r-val { color: #a78bfa; }
+
+/* ── صف الرسمين (دائري + أشرطة) ── */
+.report-row {
+  display: grid;
+  grid-template-columns: 1fr 1.8fr;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 860px) {
+  .report-row { grid-template-columns: 1fr; }
+  .report-stats { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ── الدائري (Donut) ── */
+.donut-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px 20px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.donut-wrap .panel-title-sm {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+.donut-container {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  margin: 0 auto 8px;
+}
+.donut-svg {
+  transform: rotate(-90deg);
+  width: 160px;
+  height: 160px;
+}
+.donut-svg circle {
+  fill: none;
+  stroke-width: 24;
+  stroke-linecap: round;
+  transition: stroke-dasharray 0.6s ease;
+}
+.donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.donut-center .big {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 28px;
+  font-weight: 700;
+}
+.donut-center .small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.donut-legend {
+  display: flex;
+  gap: 18px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.donut-legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+.donut-legend .dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 99px;
+  display: inline-block;
+}
+
+/* ── أشرطة التوزيع ── */
+.dist-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px 20px 18px;
+}
+.dist-wrap .panel-title-sm {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+.dist-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.dist-label {
+  min-width: 34px;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 13px;
+}
+.dist-track {
+  flex: 1;
+  height: 28px;
+  background: rgba(255,255,255,.05);
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+}
+.dist-fill {
+  height: 100%;
+  border-radius: 8px;
+  transition: width 0.6s cubic-bezier(.34,1.56,.64,1);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #000;
+  min-width: 24px;
+}
+.dist-count {
+  font-size: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  min-width: 28px;
+  color: var(--muted);
+  text-align: right;
+}
+
+/* ── قائمة المتصدرين (Leaderboard) ── */
+.leaderboard-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px 20px 12px;
+  margin-bottom: 24px;
+}
+.leaderboard-panel .panel-title-sm {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.lb-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  margin-bottom: 4px;
+  transition: 0.15s;
+}
+.lb-row:hover {
+  background: rgba(255,255,255,.03);
+}
+body.light .lb-row:hover {
+  background: rgba(0,0,0,.02);
+}
+.lb-rank {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 14px;
+  min-width: 28px;
+  color: var(--muted);
+}
+.lb-rank.gold { color: #F59E0B; }
+.lb-rank.silver { color: #94A3B8; }
+.lb-rank.bronze { color: #CD7F32; }
+.lb-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+.lb-name {
+  flex: 1;
+  font-weight: 500;
+}
+.lb-grade {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  font-size: 15px;
+}
+.lb-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 11px;
+}
+
+/* ── جدول ملخص التقديرات ── */
+.summary-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.summary-panel .panel-title-sm {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.summary-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.summary-table th {
+  padding: 12px 18px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--muted);
+  background: rgba(0,0,0,.06);
+}
+.summary-table td {
+  padding: 12px 18px;
+  font-size: 14px;
+  border-bottom: 1px solid rgba(255,255,255,.04);
+}
+body.light .summary-table td { border-bottom-color: rgba(0,0,0,.04); }
+.summary-table tr:last-child td { border-bottom: none; }
+.summary-table .grade-badge {
+  display: inline-block;
+  padding: 2px 14px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 13px;
+  font-family: 'JetBrains Mono', monospace;
+}
+.summary-table .status-tag {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 99px;
+}

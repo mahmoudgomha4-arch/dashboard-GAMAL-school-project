@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../css/students.css">
+  <link rel="icon" type="image/jpeg" href="../img/icon.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <title>Students · مدرسة جمال</title>
+</head>
+<body>
+<div id="bg-fx"></div>
+<div class="app">
+
+  <!-- ══ SIDEBAR ══ -->
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="../img/icon.jpeg" alt="Logo" class="logo">
+      <span class="brand-name">مدرسة الشهيد جمال صلاح</span>
+    </div>
+    <nav class="nav">
+      <a href="index.html"    class="nav-item"><span class="nav-ico">🏠</span>Dashboard</a>
+      <a href="students.html" class="nav-item active"><span class="nav-ico">👥</span>Students</a>
+      <a href="grades.html"   class="nav-item"><span class="nav-ico">📊</span>Grades</a>
+      <a href="report.html"   class="nav-item"><span class="nav-ico">📋</span>Reports</a>
+      <div class="nav-sep"></div>
+      <div class="nav-item" onclick="toggleTheme()">
+        <span class="nav-ico" id="themeIco">🌙</span>
+        <span id="themeLabel">Dark Mode</span>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- ══ MAIN ══ -->
+  <main class="main">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <span class="page-icon">👥</span>
+        <h1 class="page-title">Students</h1>
+        <span class="total-pill" id="totalPill">0 students</span>
+      </div>
+      <div class="topbar-right">
+        <div class="search-wrap">
+          <span class="s-ico">🔍</span>
+          <input type="text" id="searchInp" placeholder="Search by name…" oninput="handleSearch(this.value)">
+        </div>
+        <div class="filter-tabs">
+          <button class="ftab active" onclick="setFilter('all',this)">All</button>
+          <button class="ftab"        onclick="setFilter('pass',this)">✓ Pass</button>
+          <button class="ftab"        onclick="setFilter('fail',this)">✗ Fail</button>
+        </div>
+        <button class="icon-btn" onclick="toggleTheme()" title="Toggle theme">☀️</button>
+      </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+      <!-- Quick Stats Strip -->
+      <div class="qs-strip">
+        <div class="qs-item"><span class="qs-val"          id="qsTotal">0</span><span class="qs-lbl">Total</span></div>
+        <div class="qs-sep"></div>
+        <div class="qs-item"><span class="qs-val green"    id="qsPass">0</span><span class="qs-lbl">Passing</span></div>
+        <div class="qs-sep"></div>
+        <div class="qs-item"><span class="qs-val rose"     id="qsFail">0</span><span class="qs-lbl">Failing</span></div>
+        <div class="qs-sep"></div>
+        <div class="qs-item"><span class="qs-val violet"   id="qsAvg">—</span><span class="qs-lbl">Avg Score</span></div>
+        <div class="qs-sep"></div>
+        <div class="qs-item"><span class="qs-val amber"    id="qsTop">—</span><span class="qs-lbl">Top Score</span></div>
+      </div>
+
+      <!-- Sort Bar -->
+      <div class="sort-bar">
+        <span class="sort-lbl">Sort by:</span>
+        <button class="sort-btn active" onclick="setSort('name',this)">Name ↕</button>
+        <button class="sort-btn"        onclick="setSort('grade',this)">Grade ↕</button>
+        <button class="sort-btn"        onclick="setSort('rank',this)">Rank ↕</button>
+      </div>
+
+      <!-- Cards Grid -->
+      <div class="cards-grid" id="cardsGrid"></div>
+
+      <!-- Empty State -->
+      <div class="empty-state" id="emptyState">
+        <div class="e-ico">👥</div>
+        <div class="e-title">No students found</div>
+        <div class="e-hint">Try different search terms or filter</div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <span id="toastIco"></span><span id="toastMsg"></span>
+</div>
+
+<script type="module" src="../js/students.js"></script>
+</body>
+</html>

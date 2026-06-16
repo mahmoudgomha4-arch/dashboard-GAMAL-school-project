@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" type="image.jpeg" href="../img/icon.jpeg" sizes="128x128">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <title>مدرسة الشهيد جمال </title>
+</head>
+<body>
+
+<div id="bg-fx"></div>
+
+<div class="app">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="iconContainer">
+                <img src="../img/icon.jpeg" alt="Logo" class="logo">
+            </div>
+            <span class="brand-name"> مدرسة الشهيد جمال صلاح</span>
+        </div>
+        <nav class="nav">
+            <a href="index.html" class="nav-item active">
+                <span class="nav-ico">🏠</span>Dashboard</a>
+            <a href="students.html" class="nav-item">
+                <span class="nav-ico">👥</span>Students</a>
+            <a href="grades.html" class="nav-item">
+                <span class="nav-ico">📊</span>Grades</a>
+            <a href="report.html" class="nav-item">
+                <span class="nav-ico">📋</span>Reports</a>
+            <div class="nav-sep"></div>
+            <div class="nav-item" id="themeToggle" onclick="toggleTheme()">
+                <span class="nav-ico" id="themeIco">🌙</span>
+                <span id="themeLabel">Dark Mode</span>
+            </div>
+        </nav>
+    </aside>
+    <main class="main">
+        <div class="topbar">
+            <span class="page-title">Dashboard</span>
+            <div class="search-box">
+                <span class="search-ico">🔍</span>
+                <input type="text" class="search-input" placeholder="Search students..." id="searchInput" oninput="handleSearch(this.value)"> 
+            </div>
+            <button class="icon-btn" onclick="toggleTheme()" title="Toggle theme">☀️</button>
+        </div>
+        <div class="content">
+            <div class="stats">
+                <div class="stat s1">
+                    <div class="stat-lbl">Total Students</div>
+                    <div class="stat-val" id="statCount">0</div>
+                    <div class="stat-ico">—</div>
+                    <div class="stat-ico"></div>
+                </div>
+                <div class="stat s2">
+                    <div class="stat-lbl">Class Average</div>
+                    <div class="stat-val" id="statAvg">—</div>
+                    <div class="stat-ico">📈</div>
+                </div>
+                <div class="stat s3">
+                    <div class="stat-lbl">Highest Grade</div>
+                    <div class="stat-val" id="statMax">—</div>
+                    <div class="stat-ico">🏆</div>
+                </div>
+                <div class="stat s4">
+                    <div class="stat-lbl">Lowest Grade</div>
+                    <div class="stat-val" id="statMin">—</div>
+                    <div class="stat-ico">📉</div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-head">
+                    <span class="panel-title">Grade Distribution</span>
+                    <span class="panel-sub">Updates live as you add students</span>
+                </div>
+                <div class="chart-body" id="chartBody"></div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-head">
+                    <span class="panel-title">Add Student</span>
+                    <span class="panel-sub">Press Enter to submit</span>
+                </div>
+                <div class="form-body">
+                    <div class="field">
+                        <span class="field-lbl">Full Name</span>
+                        <input type="text" id="inName" class="field-inp" placeholder="Mahmoud mohamed mahmoud gomha" onkeydown="onKey(event)">
+                    </div>
+                    <div class="field">
+                        <span class="field-lbl">Grade (0–100)</span>
+                        <input type="number" id="inGrade" class="field-inp" placeholder="85" min="0" max="100" onkeydown="onKey(event)">
+                    </div>
+                    <button class="add-btn" onclick="addStudent()">+ Add Student</button>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="tbl-head">
+                    <span class="tbl-count">Showing <span id="shownCount">0</span> students</span>
+                    <button class="export-btn" onclick="exportCSV()">⬇ Export CSV</button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th onclick="setSort('name')">Student ↕</th>
+                            <th onclick="setSort('grade')">Grade ↕</th>
+                            <th>Letter</th>
+                            <th>Status</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody"></tbody>
+                </table>
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-ico">🎓</div>
+                    <div class="empty-title">No students yet</div>
+                    <div class="empty-hint">Add your first student using the form above</div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+</div>
+<div class="toast" id="toast">
+    <span id="toastIco"></span>
+    <span id="toastMsg"></span>
+</div>
+    <script type="module" src="../js/script.js"></script>
+</body>
+</html>
