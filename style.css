@@ -11,11 +11,22 @@ h1{
     font-weight: 900;
     transition: 0.8s;
     padding: 10px;
-    border-radius: 40px;
+    border-radius: 40px; 
+}
+.samy{
+    color: rgb(255, 234, 202);
+    background-color: rgb(208, 226, 43);
+    box-shadow: 5px 5px 10px 2px black;
+
+
+}
+.title{
+    color: black;
     background-color: brown;
     box-shadow: 5px 5px 10px 2px black;
+
 }
-h1:hover{
+.title:hover{
     background-color: aqua;
     color: white;
 }
