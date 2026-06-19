@@ -1,12 +1,12 @@
 body{
     height: 100vh;
     font-family: sans-serif;
+    background-color:rgb(117, 116, 116);
 }
 h1{
     color: black;
     display: flex;
     justify-content: center;
-    align-items: center;
     font-size: 40px;
     font-weight: 900;
     transition: 0.8s;
